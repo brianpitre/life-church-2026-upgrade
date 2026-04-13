@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 Video &amp; Lighting Upgrade — The Life Church</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:       #0d0d0d;
+      --charcoal:    #1e2124;
+      --card-bg:     #252a2e;
+      --border:      #343a40;
+      --muted:       #6c757d;
+      --light-text:  #abb8c3;
+      --white:       #ffffff;
+      --orange:      #ff6900;
+      --red:         #cf2e2e;
+      --cyan:        #0693e3;
+      --gold:        #f5a623;
+      --green:       #27ae60;
+      --radius-sm:   6px;
+      --radius-md:   12px;
+      --radius-lg:   20px;
+      --radius-pill: 9999px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── HERO ─────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 100px 40px 80px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255,105,0,.28) 0%, transparent 70%),
+        linear-gradient(160deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 80%, rgba(207,46,46,.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(6,147,227,.10) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      background: rgba(255,105,0,.12);
+      border: 1px solid rgba(255,105,0,.25);
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 28px;
+    }
+
+    .hero-eyebrow span.dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--orange), var(--red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--light-text);
+      max-width: 600px;
+      margin: 0 auto 48px;
+    }
+
+    /* ─── STAT BAR ──────────────────────────────────────────── */
+    .stat-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .stat {
+      flex: 1 1 160px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-value.accent { color: var(--orange); }
+
+    .stat-label {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ─── NAV TABS ──────────────────────────────────────────── */
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(13,13,13,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0;
+      max-width: 1200px;
+      margin: 0 auto;
+      list-style: none;
+    }
+
+    .tabs a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 18px 20px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color .2s, border-color .2s;
+    }
+
+    .tabs a:hover { color: var(--white); }
+    .tabs a .tab-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ─── MAIN CONTENT ──────────────────────────────────────── */
+    .main { max-width: 1200px; margin: 0 auto; padding: 60px 32px 100px; }
+
+    /* ─── SECTION ───────────────────────────────────────────── */
+    .section { margin-bottom: 72px; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-icon {
+      width: 44px; height: 44px;
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .section-meta { flex: 1; }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-size: .82rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .section-total {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .section-total span {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      text-align: right;
+    }
+
+    /* ─── PRODUCT GRID ──────────────────────────────────────── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .product-grid.wide {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+    /* ─── PRODUCT CARD ──────────────────────────────────────── */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,105,0,.35);
+      box-shadow: 0 12px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(255,105,0,.12);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      background: #1a1d1f;
+      padding: 16px;
+    }
+
+    .card-image-placeholder {
+      width: 100%;
+      height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 3rem;
+      color: rgba(255,255,255,.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-image-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--ph-a, #1a1d1f) 0%, var(--ph-b, #252a2e) 100%);
+    }
+
+    .card-image-placeholder .ph-icon { position: relative; z-index: 1; line-height: 1; }
+    .card-image-placeholder .ph-brand {
+      position: relative; z-index: 1;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.3);
+    }
+
+    /* Try to load actual product image */
+    .card-image-real {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      background: #1a1d1f;
+      padding: 20px;
+      display: block;
+    }
+
+    .card-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .card-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: .82rem;
+      color: var(--light-text);
+      line-height: 1.55;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .card-pricing {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .price-cell {
+      background: rgba(255,255,255,.03);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .price-cell-label {
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .price-cell-value {
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .price-cell.highlight { background: rgba(255,105,0,.08); }
+    .price-cell.highlight .price-cell-value { color: var(--orange); }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      text-decoration: none;
+      padding: 9px 16px;
+      border: 1px solid rgba(255,105,0,.3);
+      border-radius: var(--radius-pill);
+      transition: background .2s, border-color .2s;
+      width: fit-content;
+    }
+
+    .card-link:hover {
+      background: rgba(255,105,0,.12);
+      border-color: var(--orange);
+    }
+
+    .card-link svg { width: 12px; height: 12px; }
+
+    /* ─── LOGISTICS / LABOR ROWS ─────────────────────────────── */
+    .row-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .row-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 24px;
+      transition: border-color .2s;
+    }
+
+    .row-item:hover { border-color: rgba(255,255,255,.12); }
+
+    .row-icon {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .row-name {
+      flex: 1;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .row-qty {
+      font-size: .8rem;
+      color: var(--muted);
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .row-cost {
+      font-size: .88rem;
+      color: var(--light-text);
+      min-width: 90px;
+      text-align: right;
+    }
+
+    .row-total {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      min-width: 100px;
+      text-align: right;
+    }
+
+    /* ─── GRAND TOTAL ────────────────────────────────────────── */
+    .total-section {
+      background: linear-gradient(135deg, rgba(255,105,0,.12) 0%, rgba(207,46,46,.08) 100%);
+      border: 1px solid rgba(255,105,0,.25);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      text-align: center;
+      margin-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .total-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(255,105,0,.06) 0%, transparent 70%);
+    }
+
+    .total-label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .total-amount {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      line-height: 1;
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .total-note {
+      font-size: .85rem;
+      color: var(--muted);
+      position: relative;
+    }
+
+    /* ─── BREAKDOWN TABLE ─────────────────────────────────────── */
+    .breakdown {
+      margin-top: 48px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .breakdown-title {
+      padding: 20px 28px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(255,255,255,.02);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .breakdown table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .breakdown thead tr {
+      background: rgba(255,255,255,.03);
+    }
+
+    .breakdown th {
+      padding: 14px 24px;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .breakdown th:not(:first-child) { text-align: right; }
+
+    .breakdown td {
+      padding: 14px 24px;
+      font-size: .88rem;
+      color: var(--light-text);
+      border-top: 1px solid var(--border);
+    }
+
+    .breakdown td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .breakdown tr:hover td { background: rgba(255,255,255,.02); }
+
+    .breakdown td.name { color: var(--white); font-weight: 500; }
+
+    .breakdown td.total-cell {
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .breakdown tfoot td {
+      padding: 18px 24px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--white);
+      border-top: 2px solid var(--orange);
+      background: rgba(255,105,0,.06);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    .footer {
+      text-align: center;
+      padding: 40px 32px;
+      border-top: 1px solid var(--border);
+      font-size: .78rem;
+      color: var(--muted);
+    }
+
+    /* ─── COLOR VARIANTS ─────────────────────────────────────── */
+    /* LED Display */
+    .badge-led { background: rgba(102,126,234,.15); color: #9bb8f5; }
+    .icon-led  { background: rgba(102,126,234,.15); }
+    .color-led { --ph-a: #0f1323; --ph-b: #1a2040; }
+    /* Novastar */
+    .badge-novastar { background: rgba(255,105,0,.12); color: #ff9f50; }
+    .icon-novastar  { background: rgba(255,105,0,.12); }
+    .color-novastar { --ph-a: #1a1000; --ph-b: #261800; }
+    /* Cameras */
+    .badge-camera { background: rgba(207,46,46,.12); color: #f47a7a; }
+    .icon-camera  { background: rgba(207,46,46,.12); }
+    .color-camera { --ph-a: #1a0000; --ph-b: #260b0b; }
+    /* Rigging */
+    .badge-rig { background: rgba(6,147,227,.12); color: #6ac6f5; }
+    .icon-rig  { background: rgba(6,147,227,.12); }
+    .color-rig { --ph-a: #00131a; --ph-b: #001d26; }
+    /* Labor */
+    .badge-labor { background: rgba(39,174,96,.12); color: #6fe0a0; }
+    .icon-labor  { background: rgba(39,174,96,.12); }
+    /* Logistics */
+    .badge-logistics { background: rgba(171,184,195,.10); color: #abb8c3; }
+    .icon-logistics  { background: rgba(171,184,195,.10); }
+
+    .section-icon-led      { background: rgba(102,126,234,.15); }
+    .section-icon-novastar { background: rgba(255,105,0,.15); }
+    .section-icon-camera   { background: rgba(207,46,46,.15); }
+    .section-icon-rig      { background: rgba(6,147,227,.15); }
+    .section-icon-labor    { background: rgba(39,174,96,.15); }
+    .section-icon-logistics{ background: rgba(171,184,195,.10); }
+
+    @media (max-width: 640px) {
+      .hero { padding: 60px 20px 50px; }
+      .main { padding: 40px 20px 60px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .row-item { flex-wrap: wrap; }
+      .row-cost, .row-qty { display: none; }
+      .total-section { padding: 32px 20px; }
+      .breakdown td, .breakdown th { padding: 12px 14px; }
+      .tabs-wrap { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<header class="hero">
+  <div class="hero-eyebrow"><span class="dot"></span> Capital Project Proposal</div>
+  <h1>2026 Video &amp;<br><em>Lighting Upgrade</em></h1>
+  <p>Full production infrastructure overhaul — LED wall, video control, cinema cameras, rigging, and lighting systems.</p>
+
+  <div class="stat-bar">
+    <div class="stat">
+      <div class="stat-value accent">$1.42M</div>
+      <div class="stat-label">Total Investment</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">21</div>
+      <div class="stat-label">Line Items</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">5</div>
+      <div class="stat-label">Categories</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value accent">10</div>
+      <div class="stat-label">RED Cameras</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">1,130</div>
+      <div class="stat-label">LED Modules</div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════ STICKY TABS ═══════════════════ -->
+<nav class="tabs-wrap">
+  <ul class="tabs">
+    <li><a href="#led"><span class="tab-dot" style="background:#9bb8f5"></span>LED Display</a></li>
+    <li><a href="#novastar"><span class="tab-dot" style="background:#ff9f50"></span>Video Control</a></li>
+    <li><a href="#cameras"><span class="tab-dot" style="background:#f47a7a"></span>Cameras</a></li>
+    <li><a href="#rigging"><span class="tab-dot" style="background:#6ac6f5"></span>Rigging &amp; Lighting</a></li>
+    <li><a href="#logistics"><span class="tab-dot" style="background:#abb8c3"></span>Logistics</a></li>
+    <li><a href="#labor"><span class="tab-dot" style="background:#6fe0a0"></span>Labor</a></li>
+    <li><a href="#summary"><span class="tab-dot" style="background:#ff6900"></span>Summary</a></li>
+  </ul>
+</nav>
+
+<main class="main">
+
+  <!-- ═══ LED DISPLAY SYSTEM ════════════════════════════════════ -->
+  <section class="section" id="led">
+    <div class="section-header">
+      <div class="section-icon section-icon-led">💡</div>
+      <div class="section-meta">
+        <div class="section-title">LED Display System</div>
+        <div class="section-subtitle">Unilumin URMIII fine-pitch indoor LED wall with accessories</div>
+      </div>
+      <div class="section-total"><span>Section Total</span>$711,830</div>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- Unilumin URMIII -->
+      <div class="card">
+        <div class="card-image-placeholder color-led">
+          <div class="ph-icon">🖥</div>
+          <div class="ph-brand">Unilumin</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-led">LED Wall · Fine Pitch</div>
+          <div class="card-name">Unilumin URMIII 2.6mm Pro</div>
+          <div class="card-desc">Premium fine-pitch indoor LED display module with 2.6mm pixel pitch. Ultra-high refresh rate, HDR support, and seamless tile design ideal for large-format church auditorium LED walls. Flat-front serviceability.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">1,130</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$610</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$689,300</span></div>
+          </div>
+          <a class="card-link" href="https://www.unilumin.com" target="_blank" rel="noopener">
+            Unilumin.com
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10L10 2M4 2h6v6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hanging Bar -->
+      <div class="card">
+        <div class="card-image-placeholder color-led" style="--ph-a:#0f1a1a;--ph-b:#182020;">
+          <div class="ph-icon">📏</div>
+          <div class="ph-brand">Accessory</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-led">Mount · Hardware</div>
+          <div class="card-name">Hanging Bar — Double Type (1m)</div>
+          <div class="card-desc">Dual-column hanging bar for suspended LED panel installation. 1-meter length supports modular stacking of URMIII panels in large array configurations.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">68</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$175</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$11,900</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module Service Tool -->
+      <div class="card">
+        <div class="card-image-placeholder color-led" style="--ph-a:#0a1510;--ph-b:#101f18;">
+          <div class="ph-icon">🔧</div>
+          <div class="ph-brand">Service</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-led">Tool · Maintenance</div>
+          <div class="card-name">Module Service Tool</div>
+          <div class="card-desc">Manufacturer-specific service tool for module removal, insertion, and on-site maintenance of the URMIII LED wall. Essential for front-access servicing without full panel disassembly.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">5</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$125</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$625</span></div>
+          </div>
+          <a class="card-link" href="https://www.unilumin.com" target="_blank" rel="noopener">
+            Unilumin.com
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10L10 2M4 2h6v6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Road Case 10-in-1 -->
+      <div class="card">
+        <div class="card-image-placeholder" style="--ph-a:#111015;--ph-b:#1a1820;">
+          <div class="ph-icon">🧳</div>
+          <div class="ph-brand">Road Case</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-led">Case · Transport</div>
+          <div class="card-name">Road Case — 10-in-1 (W500 × H500mm)</div>
+          <div class="card-desc">Heavy-duty road case holding 10 LED panels (500mm × 500mm each). Designed for safe transport and storage of URMIII modules with foam protection and stackable design.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">2</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$215</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$430</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Road Case accessories -->
+      <div class="card">
+        <div class="card-image-placeholder" style="--ph-a:#111015;--ph-b:#1a1820;">
+          <div class="ph-icon">📦</div>
+          <div class="ph-brand">Road Case</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-led">Case · Transport</div>
+          <div class="card-name">Road Case — Installation Accessories</div>
+          <div class="card-desc">Dedicated road case for cabling, brackets, hanging hardware, and installation accessories. Keeps all supporting components organized and protected during transport.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">1</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$275</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$275</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module W250 x H250 -->
+      <div class="card">
+        <div class="card-image-placeholder color-led">
+          <div class="ph-icon">⬛</div>
+          <div class="ph-brand">Module</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-led">Module · Spare</div>
+          <div class="card-name">Module — W250mm × H250mm</div>
+          <div class="card-desc">Spare LED cabinet modules (250mm × 250mm). Maintained as on-site replacements to minimize downtime during services. Front-serviceable design for quick swap-out.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">50</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$48</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$2,400</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Receiving Card -->
+      <div class="card">
+        <div class="card-image-placeholder color-novastar">
+          <div class="ph-icon">📡</div>
+          <div class="ph-brand">Receiving Card</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-novastar">Controller · Signal</div>
+          <div class="card-name">Receiving Card — with Hub Card</div>
+          <div class="card-desc">Novastar receiving card with integrated hub card for LED cabinet signal distribution. Handles data decoding and power distribution within each LED panel cabinet.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">40</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$60</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$2,400</span></div>
+          </div>
+          <a class="card-link" href="https://www.novastar.tech" target="_blank" rel="noopener">
+            Novastar.tech
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10L10 2M4 2h6v6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Power Supply -->
+      <div class="card">
+        <div class="card-image-placeholder" style="--ph-a:#151009;--ph-b:#1e1710;">
+          <div class="ph-icon">⚡</div>
+          <div class="ph-brand">Power</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-led">Power · Hardware</div>
+          <div class="card-name">Power Supply</div>
+          <div class="card-desc">Dedicated LED cabinet power supply units. High-efficiency switching power supplies rated for continuous operation in live production environments with redundant capacity.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">40</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$60</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$2,400</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ NOVASTAR VIDEO CONTROL ════════════════════════════════ -->
+  <section class="section" id="novastar">
+    <div class="section-header">
+      <div class="section-icon section-icon-novastar">🎛</div>
+      <div class="section-meta">
+        <div class="section-title">Novastar Video Control System</div>
+        <div class="section-subtitle">LED video processor, I/O cards, and fiber distribution</div>
+      </div>
+      <div class="section-total"><span>Section Total</span>$69,000</div>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- MX6000 Pro -->
+      <div class="card">
+        <div class="card-image-placeholder color-novastar">
+          <div class="ph-icon">🖥</div>
+          <div class="ph-brand">Novastar</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-novastar">Processor · Flagship</div>
+          <div class="card-name">Novastar MX6000 Pro</div>
+          <div class="card-desc">Flagship all-in-one LED video controller supporting up to 6,000,000 pixels. Handles seamless switching, multi-layer compositing, and color calibration for large-format LED productions. Replaces dedicated scalers and controllers.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">1</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$7,200</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$7,200</span></div>
+          </div>
+          <a class="card-link" href="https://www.novastar.tech" target="_blank" rel="noopener">
+            Novastar.tech
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10L10 2M4 2h6v6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 12G Input Card -->
+      <div class="card">
+        <div class="card-image-placeholder color-novastar">
+          <div class="ph-icon">🔌</div>
+          <div class="ph-brand">Novastar</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-novastar">Input Card · 12G-SDI</div>
+          <div class="card-name">Novastar 12G Input Card</div>
+          <div class="card-desc">12G-SDI input card for the MX6000 Pro. Supports single-link 12G-SDI signals for 4K/60 video sources. Enables direct input from broadcast cameras and production switchers.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">1</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$3,000</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$3,000</span></div>
+          </div>
+          <a class="card-link" href="https://www.novastar.tech" target="_blank" rel="noopener">
+            Novastar.tech
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10L10 2M4 2h6v6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- DP1.4 8K Input Card -->
+      <div class="card">
+        <div class="card-image-placeholder color-novastar">
+          <div class="ph-icon">🔌</div>
+          <div class="ph-brand">Novastar</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-novastar">Input Card · DisplayPort</div>
+          <div class="card-name">Novastar DP1.4 8K Input Card</div>
+          <div class="card-desc">DisplayPort 1.4 input card supporting up to 8K resolution. Enables ultra-high resolution computer and media server inputs. Ideal for graphics workstations and ProPresenter/Renewed Vision content delivery.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">2</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$3,000</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$6,000</span></div>
+          </div>
+          <a class="card-link" href="https://www.novastar.tech" target="_blank" rel="noopener">
+            Novastar.tech
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10L10 2M4 2h6v6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4x10G Fiber Output Card -->
+      <div class="card">
+        <div class="card-image-placeholder color-novastar">
+          <div class="ph-icon">🔄</div>
+          <div class="ph-brand">Novastar</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-novastar">Output Card · 10G Fiber</div>
+          <div class="card-name">Novastar 4×10G Fiber Output Card</div>
+          <div class="card-desc">Quad 10G SFP+ fiber output card for the MX6000 Pro. Sends high-bandwidth video data over long-distance fiber optic runs to CVT10 Pro fiber converters at each LED cabinet cluster.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">6</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$3,700</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$22,200</span></div>
+          </div>
+          <a class="card-link" href="https://www.novastar.tech" target="_blank" rel="noopener">
+            Novastar.tech
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10L10 2M4 2h6v6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- CVT10 Pro -->
+      <div class="card">
+        <div class="card-image-placeholder color-novastar">
+          <div class="ph-icon">📡</div>
+          <div class="ph-brand">Novastar</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-novastar">Converter · Fiber</div>
+          <div class="card-name">Novastar CVT10 Pro Fiber Converter</div>
+          <div class="card-desc">10G fiber-to-Ethernet converter for distributed LED wall topologies. Converts fiber optic signals from the MX6000 Pro to standard Ethernet for driving LED cabinet receiving cards over long cable runs.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">18</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$1,700</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$30,600</span></div>
+          </div>
+          <a class="card-link" href="https://www.novastar.tech" target="_blank" rel="noopener">
+            Novastar.tech
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10L10 2M4 2h6v6"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ CAMERAS ═══════════════════════════════════════════════ -->
+  <section class="section" id="cameras">
+    <div class="section-header">
+      <div class="section-icon section-icon-camera">🎥</div>
+      <div class="section-meta">
+        <div class="section-title">Cinema Cameras</div>
+        <div class="section-subtitle">RED Digital Cinema — high-frame-rate production cameras</div>
+      </div>
+      <div class="section-total"><span>Section Total</span>$110,000</div>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- RED Komodo X -->
+      <div class="card">
+        <div class="card-image-placeholder color-camera">
+          <div class="ph-icon">🎬</div>
+          <div class="ph-brand">RED Digital Cinema</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-camera">Cinema Camera · 6K</div>
+          <div class="card-name">RED Komodo X</div>
+          <div class="card-desc">Compact 6K global shutter cinema camera from RED Digital Cinema. Features a Super 35 sensor, REDCODE RAW recording, and high-frame-rate capabilities. Ideal for broadcast, livestream, and cinematic multi-camera church productions requiring exceptional image quality in a small form factor.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">10</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$11,000</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$110,000</span></div>
+          </div>
+          <a class="card-link" href="https://www.red.com/komodo-x" target="_blank" rel="noopener">
+            RED.com/komodo-x
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10L10 2M4 2h6v6"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ RIGGING & LIGHTING ════════════════════════════════════ -->
+  <section class="section" id="rigging">
+    <div class="section-header">
+      <div class="section-icon section-icon-rig">🔩</div>
+      <div class="section-meta">
+        <div class="section-title">Rigging &amp; Lighting</div>
+        <div class="section-subtitle">Chain hoists, rigging hardware, and lighting system upgrade</div>
+      </div>
+      <div class="section-total"><span>Section Total</span>$180,000</div>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- Vario Hoist -->
+      <div class="card">
+        <div class="card-image-placeholder color-rig">
+          <div class="ph-icon">⚙️</div>
+          <div class="ph-brand">Rigging</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-rig">Hoist · Motorized</div>
+          <div class="card-name">Vario Hoist (Rigging)</div>
+          <div class="card-desc">Variable-speed motorized chain hoist for precision rigging of LED walls, lighting rigs, and production equipment. Used for fly-in deployment of the main LED display system above the stage.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">4</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$17,500</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$70,000</span></div>
+          </div>
+          <a class="card-link" href="https://www.verlinde.com" target="_blank" rel="noopener">
+            Verlinde (Vario)
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10L10 2M4 2h6v6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Lighting Upgrade -->
+      <div class="card">
+        <div class="card-image-placeholder color-rig" style="--ph-a:#001a10;--ph-b:#002a1a;">
+          <div class="ph-icon">💡</div>
+          <div class="ph-brand">Lighting</div>
+        </div>
+        <div class="card-body">
+          <div class="card-badge badge-rig">Lighting · Full System</div>
+          <div class="card-name">Lighting Upgrade <span style="color:var(--muted);font-weight:400;font-size:.85em">(Specs TBD)</span></div>
+          <div class="card-desc">Full auditorium lighting system upgrade. Final specification pending design finalization. Budget allocation covers moving head fixtures, LED wash lights, control console, and dimmer/data infrastructure to complement the new LED wall.</div>
+          <div class="card-pricing">
+            <div class="price-cell"><span class="price-cell-label">Qty</span><span class="price-cell-value">1</span></div>
+            <div class="price-cell"><span class="price-cell-label">Unit</span><span class="price-cell-value">$110,000</span></div>
+            <div class="price-cell highlight"><span class="price-cell-label">Total</span><span class="price-cell-value">$110,000</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ LOGISTICS ═════════════════════════════════════════════ -->
+  <section class="section" id="logistics">
+    <div class="section-header">
+      <div class="section-icon section-icon-logistics">🚢</div>
+      <div class="section-meta">
+        <div class="section-title">Logistics &amp; Import</div>
+        <div class="section-subtitle">International shipping, customs tariffs, and domestic delivery</div>
+      </div>
+      <div class="section-total"><span>Section Total</span>$228,000</div>
+    </div>
+
+    <div class="row-list">
+      <div class="row-item">
+        <div class="row-icon icon-logistics">🚢</div>
+        <div class="row-name">Sea Freight</div>
+        <div class="row-qty">Qty: 1</div>
+        <div class="row-cost">$24,000 / unit</div>
+        <div class="row-total">$24,000</div>
+      </div>
+      <div class="row-item">
+        <div class="row-icon icon-logistics">🏛</div>
+        <div class="row-name">Import Tariff</div>
+        <div class="row-qty">Qty: 1</div>
+        <div class="row-cost">$200,000 / unit</div>
+        <div class="row-total">$200,000</div>
+      </div>
+      <div class="row-item">
+        <div class="row-icon icon-logistics">🚛</div>
+        <div class="row-name">Land Freight (Domestic Delivery)</div>
+        <div class="row-qty">Qty: 1</div>
+        <div class="row-cost">$4,000 / unit</div>
+        <div class="row-total">$4,000</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LABOR ════════════════════════════════════════════════ -->
+  <section class="section" id="labor">
+    <div class="section-header">
+      <div class="section-icon section-icon-labor">👷</div>
+      <div class="section-meta">
+        <div class="section-title">Installation Labor</div>
+        <div class="section-subtitle">Professional rigging and structural steel installation crews</div>
+      </div>
+      <div class="section-total"><span>Section Total</span>$120,000</div>
+    </div>
+
+    <div class="row-list">
+      <div class="row-item">
+        <div class="row-icon icon-labor">🔩</div>
+        <div class="row-name">Rigging Labor — LED Wall &amp; Hoist Installation</div>
+        <div class="row-qty">Qty: 1</div>
+        <div class="row-cost">$20,000 / unit</div>
+        <div class="row-total">$20,000</div>
+      </div>
+      <div class="row-item">
+        <div class="row-icon icon-labor">🏗</div>
+        <div class="row-name">Steel Labor — Structural Support &amp; Framing</div>
+        <div class="row-qty">Qty: 1</div>
+        <div class="row-cost">$100,000 / unit</div>
+        <div class="row-total">$100,000</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GRAND TOTAL / SUMMARY ════════════════════════════════ -->
+  <section id="summary">
+    <div class="total-section">
+      <div class="total-label">Total Project Investment</div>
+      <div class="total-amount">$1,416,730</div>
+      <div class="total-note">All figures in USD · Pricing as quoted · Lighting specs pending final selection</div>
+    </div>
+
+    <div class="breakdown">
+      <div class="breakdown-title">Full Line-Item Breakdown</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Unit Cost</th>
+            <th>Line Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">Unilumin URMIII 2.6mm Pro</td><td>1,130</td><td>$610</td><td class="total-cell">$689,300</td></tr>
+          <tr><td class="name">Hanging Bar — Double Type (1m)</td><td>68</td><td>$175</td><td class="total-cell">$11,900</td></tr>
+          <tr><td class="name">Module Service Tool</td><td>5</td><td>$125</td><td class="total-cell">$625</td></tr>
+          <tr><td class="name">Road Case — 10-in-1 (W500 × H500mm)</td><td>2</td><td>$215</td><td class="total-cell">$430</td></tr>
+          <tr><td class="name">Road Case — Installation Accessories</td><td>1</td><td>$275</td><td class="total-cell">$275</td></tr>
+          <tr><td class="name">Module — W250mm × H250mm</td><td>50</td><td>$48</td><td class="total-cell">$2,400</td></tr>
+          <tr><td class="name">Receiving Card — with Hub Card</td><td>40</td><td>$60</td><td class="total-cell">$2,400</td></tr>
+          <tr><td class="name">Power Supply</td><td>40</td><td>$60</td><td class="total-cell">$2,400</td></tr>
+          <tr><td class="name">Novastar MX6000 Pro</td><td>1</td><td>$7,200</td><td class="total-cell">$7,200</td></tr>
+          <tr><td class="name">Novastar 12G Input Card</td><td>1</td><td>$3,000</td><td class="total-cell">$3,000</td></tr>
+          <tr><td class="name">Novastar DP1.4 8K Input Card</td><td>2</td><td>$3,000</td><td class="total-cell">$6,000</td></tr>
+          <tr><td class="name">Novastar 4×10G Fiber Output Card</td><td>6</td><td>$3,700</td><td class="total-cell">$22,200</td></tr>
+          <tr><td class="name">Novastar CVT10 Pro Fiber Converter</td><td>18</td><td>$1,700</td><td class="total-cell">$30,600</td></tr>
+          <tr><td class="name">RED Komodo X</td><td>10</td><td>$11,000</td><td class="total-cell">$110,000</td></tr>
+          <tr><td class="name">Vario Hoist (Rigging)</td><td>4</td><td>$17,500</td><td class="total-cell">$70,000</td></tr>
+          <tr><td class="name">Lighting Upgrade (Specs TBD)</td><td>1</td><td>$110,000</td><td class="total-cell">$110,000</td></tr>
+          <tr><td class="name">Sea Freight</td><td>1</td><td>$24,000</td><td class="total-cell">$24,000</td></tr>
+          <tr><td class="name">Import Tariff</td><td>1</td><td>$200,000</td><td class="total-cell">$200,000</td></tr>
+          <tr><td class="name">Land Freight</td><td>1</td><td>$4,000</td><td class="total-cell">$4,000</td></tr>
+          <tr><td class="name">Rigging Labor</td><td>1</td><td>$20,000</td><td class="total-cell">$20,000</td></tr>
+          <tr><td class="name">Steel Labor</td><td>1</td><td>$100,000</td><td class="total-cell">$100,000</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3"><strong>Grand Total</strong></td>
+            <td><strong>$1,416,730</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  2026 Video &amp; Lighting Upgrade Proposal &nbsp;·&nbsp; The Life Church &nbsp;·&nbsp; All pricing in USD
+</footer>
+
+</body>
+</html>
